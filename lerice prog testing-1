@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hi icey</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #111113;
+      color: #f2f2f2;
+      font-family: 'Courier New', Courier, monospace;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Scuffed doodle canvas layer */
+    #doodle-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.85;
+    }
+
+    /* Subtle scuffed grain & sketch lines */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+        linear-gradient(12deg, transparent 48%, rgba(255,255,255,0.02) 50%, transparent 52%);
+      background-size: 24px 24px, 100% 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      background: rgba(22, 22, 26, 0.88);
+      border: 1.5px dashed #555;
+      border-radius: 6px;
+      padding: 28px 22px;
+      box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+    }
+
+    .page {
+      display: none;
+      animation: fadeSlide 0.5s ease forwards;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .letter-box {
+      background: #18181c;
+      border: 1px solid #3a3a42;
+      padding: 16px;
+      max-height: 280px;
+      overflow-y: auto;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: #dcdce0;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .center-stage {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 4px;
+    }
+
+    .statement {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: #f5f5f7;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .statement.fade-out {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+
+    .statement.highlight-red {
+      color: #ff4d5e;
+      font-weight: 700;
+      font-size: 1.45rem;
+    }
+
+    /* Photo Gallery Placeholder */
+    .photo-frame {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 3 / 4;
+      background: #1e1e24;
+      border: 2px solid #e6e6e6;
+      border-bottom-width: 28px;
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      position: relative;
+      transform: rotate(-1.5deg);
+      transition: transform 0.3s ease, opacity 0.4s ease;
+      cursor: pointer;
+    }
+
+    .photo-frame:nth-child(even) {
+      transform: rotate(1.5deg);
+    }
+
+    .photo-placeholder-text {
+      color: #888;
+      font-size: 0.85rem;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: -23px;
+      color: #18181b;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .photo-counter {
+      font-size: 0.78rem;
+      color: #999;
+      margin-bottom: 12px;
+    }
+
+    /* Scuffed Hand-drawn style Buttons */
+    .btn {
+      display: inline-block;
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid #d4d4d8;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+      margin-top: 10px;
+    }
+
+    .btn:hover, .btn:active {
+      background: #d93848;
+      border-color: #d93848;
+      color: #fff;
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #000;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 22px;
+      width: 100%;
+    }
+
+    .btn-row .btn {
+      flex: 1;
+      max-width: 130px;
+    }
+
+    .btn-yes {
+      border-color: #ff4d5e;
+      color: #ff6b79;
+      font-weight: 700;
+    }
+
+    .subtext {
+      font-size: 0.74rem;
+      color: #8e8e98;
+      margin-top: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background for Red Chrysanthemum Doodles -->
+  <svg id="doodle-bg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+  <div class="container">
+
+    <!-- PAGE 1: The Letter -->
+    <div class="page active" id="page1">
+      <h1>hi icey</h1>
+      <div class="letter-box">WIP
+
+(Pretend there's a long, genuine message right here. You'll paste your actual letter text in this box later—it automatically scrolls cleanly if it gets long.)</div>
+      <div style="text-align: right;">
+        <button class="btn" onclick="goToPage(2)">next →</button>
+      </div>
+    </div>
+
+    <!-- PAGE 2: Bakit ko ginawa -->
+    <div class="page" id="page2">
+      <div class="center-stage">
+        <p class="statement">so, bakit ko ginawa tong website nato?</p>
+        <button class="btn" style="margin-top: 24px;" onclick="startPhotoSequence()">bakit nga</button>
+      </div>
+    </div>
+
+    <!-- PAGE 3: Photos -> Auto Text -> "oh!" -->
+    <div class="page" id="page3">
+      <div class="center-stage">
+        <!-- Gallery container -->
+        <div id="gallery-view" style="width: 100%;">
+          <div class="photo-frame" id="photo-card" onclick="nextPhoto()">
+            <div class="photo-placeholder-text" id="photo-placeholder">
+              [ Photo 1 Placeholder ]<br><br>tap photo to view next
+            </div>
+            <div class="photo-caption" id="photo-caption">favorite photo #1</div>
+          </div>
+          <div class="photo-counter" id="photo-counter">1 / 4 (tap photo)</div>
+        </div>
+
+        <!-- Auto text container after photos -->
+        <div id="post-photo-text" class="hidden">
+          <p class="statement" id="sure-text"></p>
+          <button class="btn hidden" id="oh-btn" style="margin-top: 26px;" onclick="startPitchSequence()">oh!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: Auto-changing confession + Yes / Wait -->
+    <div class="page" id="page4">
+      <div class="center-stage">
+        <p class="statement" id="pitch-text"></p>
+
+        <div id="final-choices" class="hidden" style="width: 100%;">
+          <div class="btn-row">
+            <button class="btn btn-yes" onclick="showOutcome('yes')">Yes</button>
+            <button class="btn" onclick="showOutcome('wait')">Wait</button>
+          </div>
+          <p class="subtext">no pressure, no rush</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 5: Placeholder Response -->
+    <div class="page" id="page5">
+      <div class="center-stage">
+        <p class="statement" id="outcome-text">[ Outcome placeholder ]</p>
+        <p class="subtext" style="margin-top: 16px;">(we'll customize this response next)</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // 1. Generate scuffed red chrysanthemum doodles across the dark background
+    function renderChrysanthemums() {
+      const svg = document.getElementById('doodle-bg');
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+      const count = Math.floor((w * h) / 14000); // density scales with screen size
+      let markup = '';
+
+      // Add a few faint scuffed doodle lines in the background
+      for (let l = 0; l < 8; l++) {
+        const x1 = Math.random() * w;
+        const y1 = Math.random() * h;
+        const x2 = x1 + (Math.random() * 140 - 70);
+        const y2 = y1 + (Math.random() * 140 - 70);
+        markup += `<path d="M${x1},${y1} Q${(x1+x2)/2 + 15},${(y1+y2)/2 - 15} ${x2},${y2}" stroke="rgba(255,255,255,0.06)" stroke-width="1" fill="none" stroke-dasharray="4 4"/>`;
+      }
+
+      // Draw sketchy multi-petal red chrysanthemums
+      for (let i = 0; i < count; i++) {
+        const cx = Math.random() * w;
+        const cy = Math.random() * h;
+        const scale = 0.55 + Math.random() * 0.75;
+        const rot = Math.random() * 360;
+        const reds = ['#b81d2c', '#d62839', '#9e1926', '#e03c4b'];
+        const color = reds[Math.floor(Math.random() * reds.length)];
+
+        let petals = '';
+        const outerPetals = 14;
+        for (let p = 0; p < outerPetals; p++) {
+          const angle = (360 / outerPetals) * p + (Math.random() * 6 - 3);
+          const len = 18 + Math.random() * 5;
+          petals += `<path d="M0,0 C-3,-${len*0.5} -2,-${len} 0,-${len} C2,-${len} 3,-${len*0.5} 0,0" 
+            fill="none" stroke="${color}" stroke-width="1.25" transform="rotate(${angle})" />`;
+        }
+
+        const innerPetals = 10;
+        for (let p = 0; p < innerPetals; p++) {
+          const angle = (360 / innerPetals) * p + 12;
+          const len = 10 + Math.random() * 3;
+          petals += `<path d="M0,0 C-2.5,-${len*0.5} -1.5,-${len} 0,-${len} C1.5,-${len} 2.5,-${len*0.5} 0,0" 
+            fill="none" stroke="#ff5c6c" stroke-width="1.1" transform="rotate(${angle})" />`;
+        }
+
+        markup += `
+          <g transform="translate(${cx}, ${cy}) scale(${scale}) rotate(${rot})" opacity="${0.35 + Math.random() * 0.45}">
+            ${petals}
+            <circle cx="0" cy="0" r="2.2" fill="#ff7582" />
+          </g>
+        `;
+      }
+
+      svg.innerHTML = markup;
+    }
+
+    renderChrysanthemums();
+    window.addEventListener('resize', renderChrysanthemums);
+
+    // 2. Navigation helper
+    function goToPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page' + num).classList.add('active');
+    }
+
+    // 3. Photo Gallery -> Auto Text Sequence (Page 3)
+    const photos = [
+      { label: '[ Photo 1: fave photo of her ]', caption: 'placeholder 1' },
+      { label: '[ Photo 2: candid shot ]', caption: 'placeholder 2' },
+      { label: '[ Photo 3: photo with her ]', caption: 'placeholder 3' },
+      { label: '[ Photo 4: another fave ]', caption: 'placeholder 4' }
+    ];
+    let currentPhoto = 0;
+
+    function startPhotoSequence() {
+      currentPhoto = 0;
+      updatePhotoCard();
+      goToPage(3);
+    }
+
+    function updatePhotoCard() {
+      document.getElementById('photo-placeholder').innerHTML =
+        `${photos[currentPhoto].label}<br><br><span style="font-size:0.75rem;color:#666;">(tap photo to continue)</span>`;
+      document.getElementById('photo-caption').innerText = photos[currentPhoto].caption;
+      document.getElementById('photo-counter').innerText = `${currentPhoto + 1} / ${photos.length}`;
+    }
+
+    function nextPhoto() {
+      currentPhoto++;
+      if (currentPhoto < photos.length) {
+        const card = document.getElementById('photo-card');
+        card.style.opacity = '0';
+        setTimeout(() => {
+          updatePhotoCard();
+          card.style.opacity = '1';
+        }, 200);
+      } else {
+        // Finished all photos -> automatically transition to text
+        document.getElementById('gallery-view').classList.add('hidden');
+        const textContainer = document.getElementById('post-photo-text');
+        const sureText = document.getElementById('sure-text');
+        textContainer.classList.remove('hidden');
+
+        sureText.innerText = "I've never been more sure";
+
+        setTimeout(() => {
+          sureText.classList.add('fade-out');
+          setTimeout(() => {
+            sureText.innerText = "I love you, Lerice";
+            sureText.classList.add('highlight-red');
+            sureText.classList.remove('fade-out');
+
+            // Reveal the "oh!" button after the final line settles
+            setTimeout(() => {
+              document.getElementById('oh-btn').classList.remove('hidden');
+            }, 1300);
+          }, 650);
+        }, 2300);
+      }
+    }
+
+    // 4. Auto-Transitioning Pitch Sequence (Page 4)
+    const pitchLines = [
+      { text: "Alam kong sabi ko di ako marunong manligaw", delay: 2800 },
+      { text: "But I feel I've practically been doing it and will continue to", delay: 3200 },
+      { text: "So would you let me", delay: 2200 },
+      { text: "Learn the art", delay: 2000 },
+      { text: "The art ng panliligaw sayo?", delay: 0, isFinal: true }
+    ];
+
+    function startPitchSequence() {
+      goToPage(4);
+      const pitchEl = document.getElementById('pitch-text');
+      const choicesEl = document.getElementById('final-choices');
+      choicesEl.classList.add('hidden');
+      pitchEl.classList.remove('highlight-red');
+
+      let idx = 0;
+
+      function showLine() {
+        const current = pitchLines[idx];
+        pitchEl.innerText = current.text;
+        if (current.isFinal) {
+          pitchEl.classList.add('highlight-red');
+          setTimeout(() => {
+            choicesEl.classList.remove('hidden');
+          }, 700);
+          return;
+        }
+
+        setTimeout(() => {
+          pitchEl.classList.add('fade-out');
+          setTimeout(() => {
+            pitchEl.classList.remove('fade-out');
+            idx++;
+            showLine();
+          }, 600);
+        }, current.delay);
+      }
+
+      showLine();
+    }
+
+    // 5. Outcome placeholder
+    function showOutcome(choice) {
+      const outEl = document.getElementById('outcome-text');
+      if (choice === 'yes') {
+        outEl.innerText = '[ Placeholder: She clicked YES ]';
+      } else {
+        outEl.innerText = '[ Placeholder: She clicked WAIT ]';
+      }
+      goToPage(5);
+    }
+  </script>
+</body>
+</html>
+
+
