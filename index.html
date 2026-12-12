@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -125,6 +125,97 @@
       z-index: 1;
       width: 100%;
       max-width: 430px;
+    }
+
+    /* Closed Envelope Intro */
+    .envelope-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: fadeIn 0.32s ease;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      aspect-ratio: 16 / 10.5;
+      background: linear-gradient(165deg, rgba(32, 32, 37, 0.96), rgba(20, 20, 24, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .envelope:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .envelope:active {
+      transform: scale(0.98);
+    }
+
+    .envelope-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .envelope-flap {
+      transform-origin: 50% 0%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .envelope.opening .envelope-flap {
+      transform: rotateX(165deg);
+      opacity: 0.35;
+    }
+
+    .heart-seal {
+      position: absolute;
+      left: 50%;
+      top: 53%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(184, 51, 74, 0.16);
+      border: 1px solid rgba(184, 51, 74, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .envelope:hover .heart-seal {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .envelope.opening .heart-seal {
+      transform: translate(-50%, -50%) scale(0.75);
+      opacity: 0;
+    }
+
+    .envelope.opening {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      transition: opacity 0.38s ease 0.18s, transform 0.38s ease 0.18s;
+    }
+
+    .envelope-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
     }
 
     .card {
@@ -319,8 +410,46 @@
   </div>
 
   <main class="stage">
+    <!-- CLOSED ENVELOPE INTRO -->
+    <section class="envelope-wrap" id="envelope-screen">
+      <div
+        class="envelope"
+        id="envelope-box"
+        onclick="openEnvelope()"
+        role="button"
+        tabindex="0"
+        aria-label="Open envelope"
+      >
+        <svg class="envelope-svg" viewBox="0 0 360 236" fill="none" aria-hidden="true">
+          <!-- Bottom & side pocket lines -->
+          <path d="M14 222 L152 114" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+          <path d="M346 222 L208 114" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+          <path d="M14 222 L134 126 Q180 94 226 126 L346 222" fill="rgba(255,255,255,0.015)" />
+
+          <!-- Closed top flap -->
+          <g class="envelope-flap">
+            <path
+              d="M12 12 L180 132 L348 12"
+              fill="rgba(36, 36, 42, 0.95)"
+              stroke="rgba(255,255,255,0.14)"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+          </g>
+        </svg>
+
+        <!-- Burgundy heart seal -->
+        <div class="heart-seal" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#b8334a">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+      </div>
+      <div class="envelope-hint">tap anywhere on the envelope</div>
+    </section>
+
     <!-- CARD 1 -->
-    <section class="card" id="card-1">
+    <section class="card" id="card-1" hidden>
       <div class="card-top">
         <span>01 / 04</span>
         <span></span>
@@ -428,6 +557,19 @@ and once again, merry christmas and happy holidays!
     ];
 
     let photoIndex = 0;
+    let envelopeOpened = false;
+
+    function openEnvelope() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      const envBox = document.getElementById("envelope-box");
+      const envScreen = document.getElementById("envelope-screen");
+      envBox.classList.add("opening");
+      setTimeout(() => {
+        envScreen.hidden = true;
+        goToCard(1);
+      }, 460);
+    }
 
     function goToCard(num) {
       for (let i = 1; i <= 4; i++) {
@@ -454,6 +596,13 @@ and once again, merry christmas and happy holidays!
       photoIndex = (photoIndex + 1) % photos.length;
       renderPhoto();
     }
+
+    document.getElementById("envelope-box").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
 
     document.getElementById("polaroid-box").addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
