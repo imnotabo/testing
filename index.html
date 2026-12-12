@@ -1,16 +1,21 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>for icey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #111113;
-      --card-bg: rgba(24, 24, 28, 0.92);
+      --card-bg: rgba(24, 24, 28, 0.94);
       --text: #f3f1ee;
       --muted: #b5b0aa;
       --burgundy: #b8334a;
+      --plum: #7d3b6a;
       --border: rgba(255, 255, 255, 0.1);
       --polaroid-bg: #f6f3ed;
     }
@@ -37,9 +42,10 @@
       color: var(--text);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px 14px;
+      justify-content: flex-start;
+      padding: 18px 14px 28px;
       position: relative;
       overflow-x: hidden;
     }
@@ -119,16 +125,117 @@
       transform: rotate(6deg);
     }
 
-    /* Main card container */
+    /* Top Mini Music Player */
+    .top-player-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      margin-bottom: 18px;
+    }
+
+    .music-player {
+      width: 100%;
+      background: rgba(24, 24, 28, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .play-circle {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 51, 74, 0.5);
+      background: rgba(184, 51, 74, 0.16);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .play-circle:hover {
+      background: rgba(184, 51, 74, 0.28);
+      border-color: rgba(184, 51, 74, 0.8);
+    }
+
+    .play-circle:active {
+      transform: scale(0.94);
+    }
+
+    .track-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .track-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-status {
+      font-size: 10.5px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--burgundy), #d84b64);
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+
+    /* Main stage */
     .stage {
       position: relative;
       z-index: 1;
       width: 100%;
       max-width: 430px;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* Closed Envelope Intro */
     .envelope-wrap {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -136,30 +243,43 @@
       animation: fadeIn 0.32s ease;
     }
 
+    .envelope-wrap[hidden] {
+      display: none;
+    }
+
     .envelope {
       position: relative;
       width: 100%;
       max-width: 350px;
       aspect-ratio: 16 / 10.5;
-      background: linear-gradient(165deg, rgba(32, 32, 37, 0.96), rgba(20, 20, 24, 0.96));
+      background: linear-gradient(165deg, rgba(32, 32, 37, 0.97), rgba(20, 20, 24, 0.97));
       border: 1px solid var(--border);
       border-radius: 16px;
-      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.62);
       backdrop-filter: blur(8px);
-      overflow: hidden;
+      overflow: visible;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
+      perspective: 900px;
       transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
     .envelope:hover {
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.22);
       transform: translateY(-2px);
     }
 
     .envelope:active {
-      transform: scale(0.98);
+      transform: scale(0.985);
+    }
+
+    .envelope-inner-clip {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
     }
 
     .envelope-svg {
@@ -168,66 +288,121 @@
       width: 100%;
       height: 100%;
       display: block;
+      z-index: 2;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
     }
 
     .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      z-index: 5;
       transform-origin: 50% 0%;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
     }
 
-    .envelope.opening .envelope-flap {
-      transform: rotateX(165deg);
-      opacity: 0.35;
+    .envelope-flap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .envelope.is-open .envelope-flap {
+      transform: rotateX(168deg);
+      z-index: 1;
     }
 
     .heart-seal {
       position: absolute;
       left: 50%;
-      top: 53%;
+      top: 54%;
       transform: translate(-50%, -50%);
       width: 44px;
       height: 44px;
+      z-index: 6;
       border-radius: 999px;
-      background: rgba(184, 51, 74, 0.16);
-      border: 1px solid rgba(184, 51, 74, 0.45);
+      background: rgba(184, 51, 74, 0.18);
+      border: 1px solid rgba(184, 51, 74, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      transition: transform 0.25s ease, opacity 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+      transition: transform 0.25s ease, opacity 0.22s ease;
     }
 
     .envelope:hover .heart-seal {
       transform: translate(-50%, -50%) scale(1.06);
     }
 
-    .envelope.opening .heart-seal {
-      transform: translate(-50%, -50%) scale(0.75);
+    .envelope.is-open .heart-seal {
+      transform: translate(-50%, -50%) scale(0.7);
       opacity: 0;
-    }
-
-    .envelope.opening {
-      opacity: 0;
-      transform: translateY(-10px) scale(0.98);
-      transition: opacity 0.38s ease 0.18s, transform 0.38s ease 0.18s;
     }
 
     .envelope-hint {
       font-size: 11.5px;
       color: var(--muted);
       letter-spacing: 0.04em;
+      text-align: center;
     }
 
+    /* Cards */
     .card {
+      position: relative;
+      width: 100%;
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px 20px;
+      padding: 22px 20px 26px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(8px);
-      max-height: 82dvh;
+      max-height: 76dvh;
       overflow-y: auto;
       animation: fadeIn 0.28s ease;
+    }
+
+    .card.slide-out-from-envelope {
+      animation: slideOutEnvelope 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .card.slide-into-envelope {
+      animation: slideIntoEnvelope 0.48s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes slideOutEnvelope {
+      0% {
+        opacity: 0.25;
+        transform: translateY(115px) scale(0.84);
+      }
+      45% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes slideIntoEnvelope {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(120px) scale(0.82);
+      }
     }
 
     @keyframes fadeIn {
@@ -262,6 +437,21 @@
     .burgundy {
       color: var(--burgundy);
       font-weight: 700;
+    }
+
+    /* Plum calligraphy L in bottom-right corner of letter */
+    .calligraphy-l {
+      position: relative;
+      float: right;
+      margin-top: 4px;
+      margin-left: 12px;
+      font-family: "Alex Brush", cursive;
+      font-size: 32px;
+      line-height: 0.85;
+      color: var(--plum);
+      user-select: none;
+      pointer-events: none;
+      text-shadow: 0 2px 8px rgba(125, 59, 106, 0.28);
     }
 
     /* Inline Polaroid inside Card 4 (no captions) */
@@ -327,7 +517,9 @@
       margin-top: 20px;
       display: flex;
       justify-content: flex-end;
+      align-items: center;
       gap: 10px;
+      clear: both;
     }
 
     .btn {
@@ -357,31 +549,6 @@
       border-color: rgba(255, 255, 255, 0.12);
       padding: 7px 14px;
     }
-
-    /* Subtle music pill */
-    .music-bar {
-      margin-top: 12px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .music-btn {
-      background: rgba(24, 24, 28, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-family: inherit;
-      font-size: 11px;
-      cursor: pointer;
-      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-    }
-
-    .music-btn.playing {
-      color: var(--text);
-      border-color: rgba(184, 51, 74, 0.55);
-      background: rgba(184, 51, 74, 0.14);
-    }
   </style>
 </head>
 <body>
@@ -409,7 +576,29 @@
     </svg>
   </div>
 
-  <main class="stage">
+  <!-- Top Mini Music Player -->
+  <header class="top-player-wrap">
+    <audio id="bg-audio" src="Be With You.mp3" loop preload="auto"></audio>
+    <div class="music-player">
+      <div class="player-row">
+        <button class="play-circle" id="music-toggle" type="button" onclick="toggleMusic()" aria-label="Play or pause Be With You by The Ridleys">
+          <svg id="play-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+        <div class="track-meta">
+          <div class="track-title">Be With You</div>
+          <div class="track-artist">The Ridleys</div>
+        </div>
+        <div class="track-status" id="music-status">paused</div>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="music-progress"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage" id="main-stage">
     <!-- CLOSED ENVELOPE INTRO -->
     <section class="envelope-wrap" id="envelope-screen">
       <div
@@ -420,23 +609,27 @@
         tabindex="0"
         aria-label="Open envelope"
       >
-        <svg class="envelope-svg" viewBox="0 0 360 236" fill="none" aria-hidden="true">
-          <!-- Bottom & side pocket lines -->
-          <path d="M14 222 L152 114" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
-          <path d="M346 222 L208 114" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
-          <path d="M14 222 L134 126 Q180 94 226 126 L346 222" fill="rgba(255,255,255,0.015)" />
+        <div class="envelope-inner-clip">
+          <!-- Envelope back & pocket -->
+          <svg class="envelope-svg" viewBox="0 0 360 236" fill="none" aria-hidden="true">
+            <path d="M14 222 L152 114" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+            <path d="M346 222 L208 114" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+            <path d="M14 222 L134 126 Q180 94 226 126 L346 222" fill="rgba(255,255,255,0.02)" />
+          </svg>
 
-          <!-- Closed top flap -->
-          <g class="envelope-flap">
-            <path
-              d="M12 12 L180 132 L348 12"
-              fill="rgba(36, 36, 42, 0.95)"
-              stroke="rgba(255,255,255,0.14)"
-              stroke-width="1.5"
-              stroke-linejoin="round"
-            />
-          </g>
-        </svg>
+          <!-- Top flap that folds open -->
+          <div class="envelope-flap" aria-hidden="true">
+            <svg viewBox="0 0 360 142" fill="none" preserveAspectRatio="none">
+              <path
+                d="M10 8 L180 132 L350 8 Z"
+                fill="rgba(38, 38, 44, 0.98)"
+                stroke="rgba(255,255,255,0.15)"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
 
         <!-- Burgundy heart seal -->
         <div class="heart-seal" aria-hidden="true">
@@ -445,7 +638,7 @@
           </svg>
         </div>
       </div>
-      <div class="envelope-hint">tap anywhere on the envelope</div>
+      <div class="envelope-hint" id="envelope-hint">tap anywhere on the envelope</div>
     </section>
 
     <!-- CARD 1 -->
@@ -459,6 +652,7 @@
 eto ung part 2 ng pinakahihintay mong malaman HEEHSHWHSHWHAHA
 
 eto ung ginagawa ko the past week kaya medyo sabog akong magreply cause kabadong kabado ako about everything, and uh, i hope na by the time you're reading this wala ka nang ginagawa soo get ready ;)</p>
+      <span class="calligraphy-l" aria-hidden="true">L</span>
       <div class="actions">
         <button class="btn" type="button" onclick="goToCard(2)">next →</button>
       </div>
@@ -473,6 +667,7 @@ eto ung ginagawa ko the past week kaya medyo sabog akong magreply cause kabadong
       <p class="message">okay, kahit ang dalas kong sabihin to, sorry. sorry na galaw lang ako ng galaw without making things clear, i guess in a way torpe parin ako hahshashshahaa.
 
 sorry talaga if naguluhan ka.</p>
+      <span class="calligraphy-l" aria-hidden="true">L</span>
       <div class="actions">
         <button class="btn" type="button" onclick="goToCard(3)">next →</button>
       </div>
@@ -489,6 +684,7 @@ sorry talaga if naguluhan ka.</p>
 pero magiging totoo nako, <span class="burgundy">gusto kita, and gusto kitang ligawan ng maayos.</span>
 
 even if you don't reciprocate the same feelings, okay lang talaga, no pressure, i jus want to be fully honest ngayon with what i feel and what i want. and i want you to know that i really am serious about this, about you.</p>
+      <span class="calligraphy-l" aria-hidden="true">L</span>
       <div class="actions">
         <button class="btn" type="button" onclick="goToCard(4)">next →</button>
       </div>
@@ -524,18 +720,12 @@ and once again, merry christmas and happy holidays!
 
 
 - pinakamurit mong bff and ipad ked</p>
+      <span class="calligraphy-l" aria-hidden="true">L</span>
 
       <div class="actions">
-        <button class="btn btn-ghost" type="button" onclick="goToCard(1)">start over</button>
+        <button class="btn btn-ghost" type="button" onclick="returnToEnvelope()">start over</button>
       </div>
     </section>
-
-    <div class="music-bar">
-      <audio id="bg-audio" src="Be With You.mp3" loop preload="auto"></audio>
-      <button class="music-btn" id="music-toggle" type="button" onclick="toggleMusic()">
-        ♪ play "be with you" — the ridleys
-      </button>
-    </div>
   </main>
 
   <script>
@@ -557,24 +747,82 @@ and once again, merry christmas and happy holidays!
     ];
 
     let photoIndex = 0;
-    let envelopeOpened = false;
+    let envelopeBusy = false;
+
+    function clearCardAnimClasses(el) {
+      el.classList.remove("slide-out-from-envelope", "slide-into-envelope");
+    }
 
     function openEnvelope() {
-      if (envelopeOpened) return;
-      envelopeOpened = true;
+      if (envelopeBusy) return;
+      envelopeBusy = true;
+
       const envBox = document.getElementById("envelope-box");
       const envScreen = document.getElementById("envelope-screen");
-      envBox.classList.add("opening");
+      const card1 = document.getElementById("card-1");
+
+      envBox.classList.add("is-open");
+
       setTimeout(() => {
         envScreen.hidden = true;
-        goToCard(1);
-      }, 460);
+        for (let i = 1; i <= 4; i++) {
+          const c = document.getElementById(`card-${i}`);
+          if (c) {
+            c.hidden = true;
+            clearCardAnimClasses(c);
+          }
+        }
+        card1.hidden = false;
+        card1.classList.add("slide-out-from-envelope");
+      }, 280);
+
+      setTimeout(() => {
+        clearCardAnimClasses(card1);
+        envelopeBusy = false;
+      }, 860);
+    }
+
+    function returnToEnvelope() {
+      if (envelopeBusy) return;
+      envelopeBusy = true;
+
+      const envBox = document.getElementById("envelope-box");
+      const envScreen = document.getElementById("envelope-screen");
+      const activeCard = Array.from(document.querySelectorAll(".card")).find((c) => !c.hidden);
+
+      if (activeCard) {
+        clearCardAnimClasses(activeCard);
+        activeCard.classList.add("slide-into-envelope");
+      }
+
+      setTimeout(() => {
+        if (activeCard) {
+          activeCard.hidden = true;
+          clearCardAnimClasses(activeCard);
+        }
+        envScreen.hidden = false;
+        envBox.classList.add("is-open");
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            envBox.classList.remove("is-open");
+          });
+        });
+      }, 450);
+
+      setTimeout(() => {
+        envelopeBusy = false;
+      }, 950);
     }
 
     function goToCard(num) {
+      const envScreen = document.getElementById("envelope-screen");
+      if (envScreen) envScreen.hidden = true;
+
       for (let i = 1; i <= 4; i++) {
         const el = document.getElementById(`card-${i}`);
         if (el) {
+          clearCardAnimClasses(el);
           el.hidden = i !== num;
         }
       }
@@ -612,25 +860,41 @@ and once again, merry christmas and happy holidays!
     });
 
     const bgAudio = document.getElementById("bg-audio");
-    let isPlaying = false;
+    const playIcon = document.getElementById("play-icon");
+    const musicStatus = document.getElementById("music-status");
+    const musicProgress = document.getElementById("music-progress");
+
+    function setPlayerUI(playing) {
+      if (playing) {
+        playIcon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z" />';
+        musicStatus.textContent = "playing";
+      } else {
+        playIcon.innerHTML = '<path d="M8 5v14l11-7z" />';
+        musicStatus.textContent = "paused";
+      }
+    }
 
     function toggleMusic() {
-      const btn = document.getElementById("music-toggle");
-      if (!isPlaying) {
+      if (bgAudio.paused) {
         bgAudio.play().then(() => {
-          isPlaying = true;
-          btn.classList.add("playing");
-          btn.textContent = '♪ playing "be with you" — the ridleys (tap to pause)';
+          setPlayerUI(true);
         }).catch(() => {
-          btn.textContent = '♪ upload "Be With You.mp3" to repo root';
+          musicStatus.textContent = "no mp3";
         });
       } else {
         bgAudio.pause();
-        isPlaying = false;
-        btn.classList.remove("playing");
-        btn.textContent = '♪ play "be with you" — the ridleys';
+        setPlayerUI(false);
       }
     }
+
+    bgAudio.addEventListener("timeupdate", () => {
+      if (!bgAudio.duration) return;
+      const pct = Math.min(100, (bgAudio.currentTime / bgAudio.duration) * 100);
+      musicProgress.style.width = `${pct}%`;
+    });
+
+    bgAudio.addEventListener("play", () => setPlayerUI(true));
+    bgAudio.addEventListener("pause", () => setPlayerUI(false));
 
     renderPhoto();
   </script>
