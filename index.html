@@ -13,7 +13,6 @@
       --burgundy: #b8334a;
       --border: rgba(255, 255, 255, 0.1);
       --polaroid-bg: #f6f3ed;
-      --polaroid-ink: #1d1b1a;
     }
 
     * {
@@ -45,7 +44,7 @@
       overflow-x: hidden;
     }
 
-    /* Scuffed background doodles & gradient red chrysanthemums */
+    /* Dense background layer filled with gradient chrysanthemums */
     .bg-layer {
       position: fixed;
       inset: 0;
@@ -66,60 +65,46 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      /* Darkens linework/whites and blends cleanly on dark bg */
-      filter: contrast(1.45) brightness(0.95);
+      filter: contrast(1.5) brightness(0.95);
       mix-blend-mode: screen;
     }
 
-    /* Radial red tint: darker red in the middle, lighter red going outward */
+    /* Darker red in the middle, getting lighter red going outward */
     .mum-flower::after {
       content: "";
       position: absolute;
       inset: 0;
       background: radial-gradient(
         circle at 50% 50%,
-        rgba(92, 10, 24, 0.92) 0%,
-        rgba(168, 28, 52, 0.72) 42%,
-        rgba(232, 92, 114, 0.48) 74%,
+        rgba(86, 8, 22, 0.94) 0%,
+        rgba(166, 26, 50, 0.74) 44%,
+        rgba(238, 102, 122, 0.52) 76%,
         rgba(17, 17, 19, 0) 100%
       );
       mix-blend-mode: color;
       pointer-events: none;
     }
 
-    .mum-1 {
-      width: 190px;
-      height: 190px;
-      top: -34px;
-      left: -38px;
-      opacity: 0.52;
-      transform: rotate(-14deg);
-    }
-
-    .mum-2 {
-      width: 215px;
-      height: 215px;
-      bottom: -42px;
-      right: -42px;
-      opacity: 0.52;
-      transform: rotate(18deg);
-    }
-
-    .mum-3 {
-      width: 145px;
-      height: 145px;
-      top: 56%;
-      left: -42px;
-      opacity: 0.34;
-      transform: rotate(24deg);
-    }
+    /* Scattered placement across the full viewport */
+    .m1  { width: 175px; height: 175px; top: -32px;  left: -34px;  opacity: 0.50; transform: rotate(-16deg); }
+    .m2  { width: 130px; height: 130px; top: 4%;    left: 34%;   opacity: 0.34; transform: rotate(22deg); }
+    .m3  { width: 165px; height: 165px; top: -24px; right: -28px; opacity: 0.48; transform: rotate(12deg); }
+    .m4  { width: 120px; height: 120px; top: 22%;   right: 8%;   opacity: 0.30; transform: rotate(-28deg); }
+    .m5  { width: 150px; height: 150px; top: 34%;   left: -36px;  opacity: 0.38; transform: rotate(15deg); }
+    .m6  { width: 115px; height: 115px; top: 48%;   right: -24px; opacity: 0.32; transform: rotate(-11deg); }
+    .m7  { width: 145px; height: 145px; top: 62%;   left: 6%;    opacity: 0.35; transform: rotate(31deg); }
+    .m8  { width: 135px; height: 135px; top: 68%;   right: 16%;  opacity: 0.30; transform: rotate(-19deg); }
+    .m9  { width: 185px; height: 185px; bottom: -38px; left: -30px; opacity: 0.50; transform: rotate(9deg); }
+    .m10 { width: 125px; height: 125px; bottom: 5%;  left: 38%;   opacity: 0.32; transform: rotate(-24deg); }
+    .m11 { width: 195px; height: 195px; bottom: -40px; right: -34px; opacity: 0.52; transform: rotate(19deg); }
+    .m12 { width: 110px; height: 110px; top: 15%;   left: 14%;   opacity: 0.25; transform: rotate(40deg); }
 
     .scuff-1 {
       position: absolute;
       width: 140px;
       height: 44px;
-      top: 14%;
-      right: 6%;
+      top: 13%;
+      right: 18%;
       opacity: 0.16;
       transform: rotate(-8deg);
     }
@@ -128,8 +113,8 @@
       position: absolute;
       width: 160px;
       height: 50px;
-      bottom: 16%;
-      left: 7%;
+      bottom: 18%;
+      left: 14%;
       opacity: 0.14;
       transform: rotate(6deg);
     }
@@ -188,7 +173,7 @@
       font-weight: 700;
     }
 
-    /* Inline Polaroid inside Card 4 */
+    /* Inline Polaroid inside Card 4 (no captions) */
     .inline-polaroid-wrap {
       margin: 18px auto;
       display: flex;
@@ -199,8 +184,7 @@
     .polaroid {
       width: 215px;
       background: var(--polaroid-bg);
-      color: var(--polaroid-ink);
-      padding: 9px 9px 12px;
+      padding: 9px 9px 18px;
       border-radius: 4px;
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
       cursor: pointer;
@@ -229,16 +213,8 @@
       display: block;
     }
 
-    .polaroid-caption {
-      margin-top: 9px;
-      font-size: 12px;
-      line-height: 1.35;
-      text-align: center;
-      color: var(--polaroid-ink);
-    }
-
     .polaroid-meta {
-      margin-top: 7px;
+      margin-top: 8px;
       font-size: 11px;
       color: var(--muted);
       text-align: center;
@@ -282,17 +258,20 @@
   </style>
 </head>
 <body>
-  <!-- Scuffed background & gradient red chrysanthemum layer -->
+  <!-- Background filled with gradient chrysanthemums -->
   <div class="bg-layer" aria-hidden="true">
-    <div class="mum-flower mum-1">
-      <img src="1797071991514.jpg" alt="" />
-    </div>
-    <div class="mum-flower mum-2">
-      <img src="1797071991514.jpg" alt="" />
-    </div>
-    <div class="mum-flower mum-3">
-      <img src="1797071991514.jpg" alt="" />
-    </div>
+    <div class="mum-flower m1"><img src="32537.jpg" alt="" /></div>
+    <div class="mum-flower m2"><img src="32537.jpg" alt="" /></div>
+    <div class="mum-flower m3"><img src="32537.jpg" alt="" /></div>
+    <div class="mum-flower m4"><img src="32537.jpg" alt="" /></div>
+    <div class="mum-flower m5"><img src="32537.jpg" alt="" /></div>
+    <div class="mum-flower m6"><img src="32537.jpg" alt="" /></div>
+    <div class="mum-flower m7"><img src="32537.jpg" alt="" /></div>
+    <div class="mum-flower m8"><img src="32537.jpg" alt="" /></div>
+    <div class="mum-flower m9"><img src="32537.jpg" alt="" /></div>
+    <div class="mum-flower m10"><img src="32537.jpg" alt="" /></div>
+    <div class="mum-flower m11"><img src="32537.jpg" alt="" /></div>
+    <div class="mum-flower m12"><img src="32537.jpg" alt="" /></div>
 
     <!-- Scuff marks -->
     <svg class="scuff-1" viewBox="0 0 160 50" fill="none">
@@ -354,7 +333,6 @@
           <div class="polaroid-photo-box">
             <img id="polaroid-img" src="32534.jpg" alt="memory photo" />
           </div>
-          <div class="polaroid-caption" id="polaroid-caption">lunch break crew</div>
         </div>
         <div class="polaroid-meta" id="polaroid-counter">tap photo • 1 / 10</div>
       </div>
@@ -371,16 +349,16 @@ pinakamurit mong bff and ipad ked</p>
 
   <script>
     const photos = [
-      { src: "32534.jpg", caption: "lunch break crew" },
-      { src: "32531.jpg", caption: "photobooth chaos" },
-      { src: "32536.jpg", caption: "locked in (or trying to)" },
-      { src: "32533.jpg", caption: "nap mode activated" },
-      { src: "32532.jpg", caption: "glasses & mustache era" },
-      { src: "32528.jpg", caption: "mlem" },
-      { src: "32535.jpg", caption: "random call screenshot" },
-      { src: "32526.jpg", caption: "another call moment" },
-      { src: "32525.jpg", caption: "ft. shrek" },
-      { src: "32523.jpg", caption: "holiday lantern energy" }
+      "32534.jpg",
+      "32531.jpg",
+      "32536.jpg",
+      "32533.jpg",
+      "32532.jpg",
+      "32528.jpg",
+      "32535.jpg",
+      "32526.jpg",
+      "32525.jpg",
+      "32523.jpg"
     ];
 
     let photoIndex = 0;
@@ -396,10 +374,8 @@ pinakamurit mong bff and ipad ked</p>
     }
 
     function renderPhoto() {
-      const current = photos[photoIndex];
-      document.getElementById("polaroid-img").src = current.src;
-      document.getElementById("polaroid-img").alt = current.caption;
-      document.getElementById("polaroid-caption").textContent = current.caption;
+      const src = photos[photoIndex];
+      document.getElementById("polaroid-img").src = src;
       document.getElementById("polaroid-counter").textContent = `tap photo • ${photoIndex + 1} / ${photos.length}`;
     }
 
