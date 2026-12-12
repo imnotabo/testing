@@ -134,7 +134,7 @@
       padding: 22px 20px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(8px);
-      max-height: 86dvh;
+      max-height: 82dvh;
       overflow-y: auto;
       animation: fadeIn 0.28s ease;
     }
@@ -204,6 +204,9 @@
       background: #232120;
       overflow: hidden;
       border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .polaroid-photo-box img {
@@ -211,6 +214,14 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .img-fallback {
+      font-size: 11px;
+      color: #c8c2ba;
+      text-align: center;
+      padding: 12px;
+      line-height: 1.5;
     }
 
     .polaroid-meta {
@@ -255,6 +266,31 @@
       border-color: rgba(255, 255, 255, 0.12);
       padding: 7px 14px;
     }
+
+    /* Subtle music pill */
+    .music-bar {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .music-btn {
+      background: rgba(24, 24, 28, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .music-btn.playing {
+      color: var(--text);
+      border-color: rgba(184, 51, 74, 0.55);
+      background: rgba(184, 51, 74, 0.14);
+    }
   </style>
 </head>
 <body>
@@ -287,11 +323,15 @@
     <section class="card" id="card-1">
       <div class="card-top">
         <span>01 / 04</span>
-        <span>part 2</span>
+        <span></span>
       </div>
-      <p class="message">heyy, eto ung part 2 ng pinakahihintay mong malaman HEEHSHWHSHWHAHA eto ung ginagawa ko the past week kaya medyo sabog akong magreply cause kabadong kabado ako about everything, and uh, i hope na by the time you're reading this wala ka nang ginagawa soo get ready :)</p>
+      <p class="message">heyy,
+
+eto ung part 2 ng pinakahihintay mong malaman HEEHSHWHSHWHAHA
+
+eto ung ginagawa ko the past week kaya medyo sabog akong magreply cause kabadong kabado ako about everything, and uh, i hope na by the time you're reading this wala ka nang ginagawa soo get ready ;)</p>
       <div class="actions">
-        <button class="btn" type="button" onclick="goToCard(2)">Next →</button>
+        <button class="btn" type="button" onclick="goToCard(2)">next →</button>
       </div>
     </section>
 
@@ -299,11 +339,13 @@
     <section class="card" id="card-2" hidden>
       <div class="card-top">
         <span>02 / 04</span>
-        <span>my bad</span>
+        <span></span>
       </div>
-      <p class="message">okay, kahit ang dalas kong sabihin to, sorry. sorry na galaw lang ako ng galaw without making things clear, i guess in a way torpe parin ako hahshashshahaa. sorry talaga if naguluhan ka.</p>
+      <p class="message">okay, kahit ang dalas kong sabihin to, sorry. sorry na galaw lang ako ng galaw without making things clear, i guess in a way torpe parin ako hahshashshahaa.
+
+sorry talaga if naguluhan ka.</p>
       <div class="actions">
-        <button class="btn" type="button" onclick="goToCard(3)">Next →</button>
+        <button class="btn" type="button" onclick="goToCard(3)">next →</button>
       </div>
     </section>
 
@@ -311,11 +353,15 @@
     <section class="card" id="card-3" hidden>
       <div class="card-top">
         <span>03 / 04</span>
-        <span>straight up</span>
+        <span></span>
       </div>
-      <p class="message">soooo, jus to be clear na, jus like ung first time na umamin ako sayo, this isn't a full on question na kailangan mong sagutin, pero magiging totoo nako, <span class="burgundy">gusto kita, and gusto kitang ligawan ng maayos.</span> even if you don't reciprocate the same feelings, okay lang talaga, no pressure, i jus want to be fully honest ngayon with what i feel and what i want. and i want you to know that i really am serious about this, about you.</p>
+      <p class="message">soooo, jus to be clear na, jus like ung first time na umamin ako sayo, this isn't a full on question na kailangan mong sagutin,
+
+pero magiging totoo nako, <span class="burgundy">gusto kita, and gusto kitang ligawan ng maayos.</span>
+
+even if you don't reciprocate the same feelings, okay lang talaga, no pressure, i jus want to be fully honest ngayon with what i feel and what i want. and i want you to know that i really am serious about this, about you.</p>
       <div class="actions">
-        <button class="btn" type="button" onclick="goToCard(4)">Next →</button>
+        <button class="btn" type="button" onclick="goToCard(4)">next →</button>
       </div>
     </section>
 
@@ -323,28 +369,43 @@
     <section class="card" id="card-4" hidden>
       <div class="card-top">
         <span>04 / 04</span>
-        <span>merry christmas</span>
+        <span></span>
       </div>
 
-      <p class="message">sooo, merry christmas icey! thank you thank you thank you! for being the best part ng year nato, and here's to hopes for more memories with you :))</p>
+      <p class="message">sooo, merry christmas icey!
+
+
+thank you thank you thank you! for being the best part ng year nato, and here's to hopes for more memories with you :))</p>
 
       <div class="inline-polaroid-wrap">
         <div class="polaroid" id="polaroid-box" onclick="nextPhoto()" role="button" tabindex="0" aria-label="Tap to view next photo">
-          <div class="polaroid-photo-box">
+          <div class="polaroid-photo-box" id="polaroid-box-inner">
             <img id="polaroid-img" src="32534.jpg" alt="memory photo" />
           </div>
         </div>
         <div class="polaroid-meta" id="polaroid-counter">tap photo • 1 / 14</div>
       </div>
 
-      <p class="message">take the card and bracelet as a thank you, and i promise na going forward I'll do my best to be more clear and consistent sa actions ko v enjoyin na natin tong break, at bumawi ka sa tulog ah, ingat ka palagi! and once again, merry christmas and happy holidays!
+      <p class="message">take the card and bracelet as a thank you, and i promise na going forward I'll do my best to be more clear and consistent sa actions ko °v°
 
-pinakamurit mong bff and ipad ked</p>
+
+enjoyin na natin tong break, at bumawi ka sa tulog ah, ingat ka palagi!
+
+and once again, merry christmas and happy holidays!
+
+
+- pinakamurit mong bff and ipad ked</p>
 
       <div class="actions">
         <button class="btn btn-ghost" type="button" onclick="goToCard(1)">start over</button>
       </div>
     </section>
+
+    <div class="music-bar">
+      <button class="music-btn" id="music-toggle" type="button" onclick="toggleMusic()">
+        ♪ play "be with you" — the ridleys
+      </button>
+    </div>
   </main>
 
   <script>
@@ -379,7 +440,12 @@ pinakamurit mong bff and ipad ked</p>
 
     function renderPhoto() {
       const src = photos[photoIndex];
-      document.getElementById("polaroid-img").src = src;
+      const box = document.getElementById("polaroid-box-inner");
+      box.innerHTML = `<img id="polaroid-img" src="${src}" alt="memory photo" />`;
+      const img = document.getElementById("polaroid-img");
+      img.onerror = () => {
+        box.innerHTML = `<div class="img-fallback">couldn't load<br/><strong>${src}</strong><br/>check repo root &amp; filename</div>`;
+      };
       document.getElementById("polaroid-counter").textContent = `tap photo • ${photoIndex + 1} / ${photos.length}`;
     }
 
@@ -394,6 +460,69 @@ pinakamurit mong bff and ipad ked</p>
         nextPhoto();
       }
     });
+
+    /* Gentle ambient loop inspired by "Be With You" - The Ridleys */
+    let audioCtx = null;
+    let musicInterval = null;
+    let isPlaying = false;
+
+    const progression = [
+      [261.63, 329.63, 392.00, 493.88], // Cmaj7
+      [220.00, 261.63, 329.63, 392.00], // Am7
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [196.00, 246.94, 293.66, 392.00]  // G6
+    ];
+    let chordStep = 0;
+
+    function playChord(freqs) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      freqs.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.04);
+
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.022, now + idx * 0.04 + 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.04);
+        osc.stop(now + 2.35);
+      });
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById("music-toggle");
+      if (!isPlaying) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        isPlaying = true;
+        btn.classList.add("playing");
+        btn.textContent = '♪ playing "be with you" — the ridleys (tap to pause)';
+        playChord(progression[chordStep % progression.length]);
+        chordStep++;
+        musicInterval = setInterval(() => {
+          playChord(progression[chordStep % progression.length]);
+          chordStep++;
+        }, 2200);
+      } else {
+        isPlaying = false;
+        btn.classList.remove("playing");
+        btn.textContent = '♪ play "be with you" — the ridleys';
+        if (musicInterval) {
+          clearInterval(musicInterval);
+          musicInterval = null;
+        }
+      }
+    }
 
     renderPhoto();
   </script>
