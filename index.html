@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -291,13 +290,6 @@
       z-index: 2;
     }
 
-    .envelope-pocket {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-    }
-
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -347,6 +339,25 @@
     .envelope.is-open .heart-seal {
       transform: translate(-50%, -50%) scale(0.7);
       opacity: 0;
+    }
+
+    /* Plum calligraphy L in bottom-right corner of the envelope */
+    .envelope-l {
+      position: absolute;
+      right: 15px;
+      bottom: 9px;
+      z-index: 6;
+      font-family: "Alex Brush", cursive;
+      font-size: 30px;
+      line-height: 0.85;
+      color: var(--plum);
+      pointer-events: none;
+      text-shadow: 0 2px 8px rgba(125, 59, 106, 0.3);
+      transition: opacity 0.25s ease;
+    }
+
+    .envelope.is-open .envelope-l {
+      opacity: 0.35;
     }
 
     .envelope-hint {
@@ -439,21 +450,6 @@
       font-weight: 700;
     }
 
-    /* Plum calligraphy L in bottom-right corner of letter */
-    .calligraphy-l {
-      position: relative;
-      float: right;
-      margin-top: 4px;
-      margin-left: 12px;
-      font-family: "Alex Brush", cursive;
-      font-size: 32px;
-      line-height: 0.85;
-      color: var(--plum);
-      user-select: none;
-      pointer-events: none;
-      text-shadow: 0 2px 8px rgba(125, 59, 106, 0.28);
-    }
-
     /* Inline Polaroid inside Card 4 (no captions) */
     .inline-polaroid-wrap {
       margin: 18px auto;
@@ -519,7 +515,6 @@
       justify-content: flex-end;
       align-items: center;
       gap: 10px;
-      clear: both;
     }
 
     .btn {
@@ -637,6 +632,9 @@
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
           </svg>
         </div>
+
+        <!-- Plum calligraphy L in bottom-right corner of envelope -->
+        <span class="envelope-l" aria-hidden="true">L</span>
       </div>
       <div class="envelope-hint" id="envelope-hint">tap anywhere on the envelope</div>
     </section>
@@ -652,7 +650,6 @@
 eto ung part 2 ng pinakahihintay mong malaman HEEHSHWHSHWHAHA
 
 eto ung ginagawa ko the past week kaya medyo sabog akong magreply cause kabadong kabado ako about everything, and uh, i hope na by the time you're reading this wala ka nang ginagawa soo get ready ;)</p>
-      <span class="calligraphy-l" aria-hidden="true">L</span>
       <div class="actions">
         <button class="btn" type="button" onclick="goToCard(2)">next →</button>
       </div>
@@ -664,10 +661,9 @@ eto ung ginagawa ko the past week kaya medyo sabog akong magreply cause kabadong
         <span>02 / 04</span>
         <span></span>
       </div>
-      <p class="message">okay, kahit ang dalas kong sabihin to, sorry. sorry na galaw lang ako ng galaw without making things clear, i guess in a way torpe parin ako hahshashshahaa.
+      <p class="message">okay, kahit ang dalas kong sabihin to, sorry. sorry na galaw lang ako nang galaw without making things clear, i guess in a way torpe parin ako hahshashshahaa.
 
 sorry talaga if naguluhan ka.</p>
-      <span class="calligraphy-l" aria-hidden="true">L</span>
       <div class="actions">
         <button class="btn" type="button" onclick="goToCard(3)">next →</button>
       </div>
@@ -684,7 +680,6 @@ sorry talaga if naguluhan ka.</p>
 pero magiging totoo nako, <span class="burgundy">gusto kita, and gusto kitang ligawan ng maayos.</span>
 
 even if you don't reciprocate the same feelings, okay lang talaga, no pressure, i jus want to be fully honest ngayon with what i feel and what i want. and i want you to know that i really am serious about this, about you.</p>
-      <span class="calligraphy-l" aria-hidden="true">L</span>
       <div class="actions">
         <button class="btn" type="button" onclick="goToCard(4)">next →</button>
       </div>
@@ -711,16 +706,15 @@ thank you thank you thank you! for being the best part ng year nato, and here's 
         <div class="polaroid-meta" id="polaroid-counter">tap photo • 1 / 14</div>
       </div>
 
-      <p class="message">take the card and bracelet as a thank you, and i promise na going forward I'll do my best to be more clear and consistent sa actions ko °v°
+      <p class="message">take the card and bracelet as a thank you, and i promise na going forward i will do my best to be more clear and consistent sa actions ko °v°
 
 
-enjoyin na natin tong break, at bumawi ka sa tulog ah, ingat ka palagi!
+enjoyin na natin tong break, at bumawi ka nang tulog ah, ingat ka palagi!
 
 and once again, merry christmas and happy holidays!
 
 
 - pinakamurit mong bff and ipad ked</p>
-      <span class="calligraphy-l" aria-hidden="true">L</span>
 
       <div class="actions">
         <button class="btn btn-ghost" type="button" onclick="returnToEnvelope()">start over</button>
@@ -900,3 +894,4 @@ and once again, merry christmas and happy holidays!
   </script>
 </body>
 </html>
+
