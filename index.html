@@ -3,20 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>for icey</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet" />
+  <title>For Icey</title>
   <style>
     :root {
-      --bg: #111113;
-      --card-bg: rgba(24, 24, 28, 0.94);
-      --text: #f3f1ee;
-      --muted: #b5b0aa;
-      --burgundy: #b8334a;
-      --plum: #7d3b6a;
-      --border: rgba(255, 255, 255, 0.1);
-      --polaroid-bg: #f6f3ed;
+      --bg-dark: #0e0c0d;
+      --card-bg: #171416;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f4eff1;
+      --text-muted: #b8adb2;
+      --accent: #7a1c2d;
+      --accent-soft: rgba(122, 28, 45, 0.24);
+      --polaroid-bg: #ffffff;
+      --polaroid-text: #1c191a;
     }
 
     * {
@@ -26,871 +24,455 @@
     }
 
     body {
-      min-height: 100dvh;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.035) 0, transparent 42%),
-        radial-gradient(circle at 82% 76%, rgba(184, 51, 74, 0.09) 0, transparent 48%),
-        repeating-linear-gradient(
-          -12deg,
-          rgba(255, 255, 255, 0.015) 0px,
-          rgba(255, 255, 255, 0.015) 1px,
-          transparent 1px,
-          transparent 9px
-        );
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding: 18px 14px 28px;
+      justify-content: center;
+      padding: 20px 14px 36px;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Dense background layer filled with gradient chrysanthemums */
-    .bg-layer {
+    /* Red chrysanthemum background wash */
+    body::before {
+      content: "";
       position: fixed;
       inset: 0;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(122, 28, 45, 0.22), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(155, 32, 54, 0.16), transparent 50%),
+        repeating-conic-gradient(
+          from 0deg at 50% 50%,
+          rgba(122, 28, 45, 0.045) 0deg 15deg,
+          transparent 15deg 30deg
+        );
       pointer-events: none;
       z-index: 0;
-      overflow: hidden;
     }
 
-    .mum-flower {
-      position: absolute;
-      pointer-events: none;
-      -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 74%);
-      mask-image: radial-gradient(circle, #000 52%, transparent 74%);
-    }
-
-    .mum-flower img {
+    .app-shell {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: invert(1) grayscale(1) contrast(1.35) brightness(0.9);
-      mix-blend-mode: lighten;
-    }
-
-    /* Darker red in the middle, getting lighter red going outward */
-    .mum-flower::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        circle at 50% 50%,
-        rgba(105, 10, 26, 0.92) 0%,
-        rgba(176, 28, 54, 0.78) 38%,
-        rgba(235, 88, 110, 0.62) 68%,
-        transparent 85%
-      );
-      mix-blend-mode: multiply;
-      pointer-events: none;
-    }
-
-    /* Scattered placement across the full viewport */
-    .m1  { width: 210px; height: 210px; top: -36px;  left: -38px;  opacity: 0.62; transform: rotate(-16deg); }
-    .m2  { width: 165px; height: 165px; top: 3%;    left: 32%;   opacity: 0.45; transform: rotate(22deg); }
-    .m3  { width: 200px; height: 200px; top: -28px; right: -34px; opacity: 0.58; transform: rotate(12deg); }
-    .m4  { width: 155px; height: 155px; top: 22%;   right: 6%;   opacity: 0.42; transform: rotate(-28deg); }
-    .m5  { width: 185px; height: 185px; top: 34%;   left: -40px;  opacity: 0.48; transform: rotate(15deg); }
-    .m6  { width: 150px; height: 150px; top: 48%;   right: -28px; opacity: 0.44; transform: rotate(-11deg); }
-    .m7  { width: 180px; height: 180px; top: 62%;   left: 5%;    opacity: 0.46; transform: rotate(31deg); }
-    .m8  { width: 165px; height: 165px; top: 68%;   right: 14%;  opacity: 0.42; transform: rotate(-19deg); }
-    .m9  { width: 220px; height: 220px; bottom: -44px; left: -34px; opacity: 0.60; transform: rotate(9deg); }
-    .m10 { width: 160px; height: 160px; bottom: 4%;  left: 36%;   opacity: 0.44; transform: rotate(-24deg); }
-    .m11 { width: 225px; height: 225px; bottom: -46px; right: -38px; opacity: 0.62; transform: rotate(19deg); }
-    .m12 { width: 145px; height: 145px; top: 15%;   left: 14%;   opacity: 0.38; transform: rotate(40deg); }
-
-    .scuff-1 {
-      position: absolute;
-      width: 140px;
-      height: 44px;
-      top: 13%;
-      right: 18%;
-      opacity: 0.16;
-      transform: rotate(-8deg);
-    }
-
-    .scuff-2 {
-      position: absolute;
-      width: 160px;
-      height: 50px;
-      bottom: 18%;
-      left: 14%;
-      opacity: 0.14;
-      transform: rotate(6deg);
-    }
-
-    /* Top Mini Music Player */
-    .top-player-wrap {
+      max-width: 440px;
       position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 430px;
-      margin-bottom: 18px;
-    }
-
-    .music-player {
-      width: 100%;
-      background: rgba(24, 24, 28, 0.94);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(8px);
+      z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 14px;
     }
 
-    .player-row {
+    /* Music player bar */
+    .music-bar {
+      background: rgba(23, 20, 22, 0.92);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      gap: 11px;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(10px);
     }
 
-    .play-circle {
+    .music-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .play-btn {
       width: 34px;
       height: 34px;
-      flex-shrink: 0;
-      border-radius: 999px;
-      border: 1px solid rgba(184, 51, 74, 0.5);
-      background: rgba(184, 51, 74, 0.16);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--accent-soft);
+      color: var(--text-main);
+      font-size: 13px;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .play-circle:hover {
-      background: rgba(184, 51, 74, 0.28);
-      border-color: rgba(184, 51, 74, 0.8);
-    }
-
-    .play-circle:active {
-      transform: scale(0.94);
+    .play-btn:hover {
+      background: var(--accent);
+      transform: scale(1.04);
     }
 
     .track-meta {
       min-width: 0;
-      flex: 1;
     }
 
     .track-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .track-artist {
-      font-size: 11px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     .track-status {
-      font-size: 10.5px;
-      color: var(--muted);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
       flex-shrink: 0;
     }
 
-    .progress-track {
-      width: 100%;
-      height: 3px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--burgundy), #d84b64);
-      border-radius: 999px;
-      transition: width 0.2s linear;
-    }
-
-    /* Main stage */
-    .stage {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 430px;
-      min-height: 260px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Closed Envelope Intro */
-    .envelope-wrap {
-      width: 100%;
+    /* Main tap-through card */
+    .card {
+      background: rgba(23, 20, 22, 0.94);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      animation: fadeIn 0.32s ease;
+      gap: 18px;
     }
 
-    .envelope-wrap[hidden] {
-      display: none;
-    }
-
-    .envelope {
-      position: relative;
-      width: 100%;
-      max-width: 350px;
-      aspect-ratio: 16 / 10.5;
-      background: linear-gradient(165deg, rgba(32, 32, 37, 0.97), rgba(20, 20, 24, 0.97));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(8px);
-      overflow: visible;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      perspective: 900px;
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-
-    .envelope:hover {
-      border-color: rgba(255, 255, 255, 0.22);
-      transform: translateY(-2px);
-    }
-
-    .envelope:active {
-      transform: scale(0.985);
-    }
-
-    .envelope-inner-clip {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .envelope-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 2;
-    }
-
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 60%;
-      z-index: 5;
-      transform-origin: 50% 0%;
-      transform-style: preserve-3d;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-
-    .envelope-flap svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .envelope.is-open .envelope-flap {
-      transform: rotateX(168deg);
-      z-index: 1;
-    }
-
-    .heart-seal {
-      position: absolute;
-      left: 50%;
-      top: 54%;
-      transform: translate(-50%, -50%);
-      width: 44px;
-      height: 44px;
-      z-index: 6;
-      border-radius: 999px;
-      background: rgba(184, 51, 74, 0.18);
-      border: 1px solid rgba(184, 51, 74, 0.5);
+    .card-header {
       display: flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
-      transition: transform 0.25s ease, opacity 0.22s ease;
-    }
-
-    .envelope:hover .heart-seal {
-      transform: translate(-50%, -50%) scale(1.06);
-    }
-
-    .envelope.is-open .heart-seal {
-      transform: translate(-50%, -50%) scale(0.7);
-      opacity: 0;
-    }
-
-    /* Plum calligraphy L in bottom-right corner of the envelope */
-    .envelope-l {
-      position: absolute;
-      right: 15px;
-      bottom: 9px;
-      z-index: 6;
-      font-family: "Alex Brush", cursive;
-      font-size: 30px;
-      line-height: 0.85;
-      color: var(--plum);
-      pointer-events: none;
-      text-shadow: 0 2px 8px rgba(125, 59, 106, 0.3);
-      transition: opacity 0.25s ease;
-    }
-
-    .envelope.is-open .envelope-l {
-      opacity: 0.35;
-    }
-
-    .envelope-hint {
-      font-size: 11.5px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      text-align: center;
-    }
-
-    /* Cards */
-    .card {
-      position: relative;
-      width: 100%;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 20px 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(8px);
-      max-height: 76dvh;
-      overflow-y: auto;
-      animation: fadeIn 0.28s ease;
-    }
-
-    .card.slide-out-from-envelope {
-      animation: slideOutEnvelope 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .card.slide-into-envelope {
-      animation: slideIntoEnvelope 0.48s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-      pointer-events: none;
-    }
-
-    @keyframes slideOutEnvelope {
-      0% {
-        opacity: 0.25;
-        transform: translateY(115px) scale(0.84);
-      }
-      45% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes slideIntoEnvelope {
-      0% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: translateY(120px) scale(0.82);
-      }
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .card-top {
-      display: flex;
       justify-content: space-between;
-      align-items: center;
       font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 14px;
-      letter-spacing: 0.04em;
+      color: var(--text-muted);
     }
 
-    .message {
-      font-size: 14.5px;
-      line-height: 1.72;
-      color: var(--text);
+    .step-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      border-radius: 999px;
+      background: #b8334a;
+    }
+
+    .message-body {
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--text-main);
       white-space: pre-line;
       word-break: break-word;
     }
 
-    .burgundy {
-      color: var(--burgundy);
-      font-weight: 700;
+    .highlight-burgundy {
+      color: #e05a72;
+      font-weight: 600;
     }
 
-    /* Inline Polaroid inside Card 4 (no captions) */
-    .inline-polaroid-wrap {
-      margin: 18px auto;
-      display: flex;
+    /* Polaroid gallery on Card 5 */
+    .polaroid-section {
+      display: none;
       flex-direction: column;
       align-items: center;
+      gap: 10px;
+      margin-top: 4px;
     }
 
-    .polaroid {
-      width: 215px;
+    .polaroid-section.visible {
+      display: flex;
+    }
+
+    .polaroid-frame {
+      width: 240px;
+      aspect-ratio: 4 / 5;
       background: var(--polaroid-bg);
-      padding: 9px 9px 18px;
+      padding: 10px 10px 26px 10px;
       border-radius: 4px;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
       cursor: pointer;
       user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transform: rotate(-1.5deg);
-      transition: transform 0.2s ease;
-    }
-
-    .polaroid:active {
-      transform: scale(0.97) rotate(0deg);
-    }
-
-    .polaroid-photo-box {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #232120;
-      overflow: hidden;
-      border-radius: 2px;
+      transition: transform 0.15s ease;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
     }
 
-    .polaroid-photo-box img {
+    .polaroid-frame:active {
+      transform: scale(0.98);
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #121011;
+    }
+
+    .polaroid-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
       display: block;
     }
 
-    .img-fallback {
-      font-size: 11px;
-      color: #c8c2ba;
-      text-align: center;
-      padding: 12px;
-      line-height: 1.5;
-    }
-
-    .polaroid-meta {
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* Actions */
-    .actions {
-      margin-top: 20px;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-family: inherit;
-      font-size: 13.5px;
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
-    }
-
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.42);
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-ghost {
+    .photo-hint {
       font-size: 12px;
-      color: var(--muted);
-      border-color: rgba(255, 255, 255, 0.12);
-      padding: 7px 14px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Navigation controls */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .nav-btn.primary {
+      background: var(--accent);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-btn.primary:hover:not(:disabled) {
+      background: #922337;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
   </style>
 </head>
 <body>
-  <!-- Background filled with gradient chrysanthemums -->
-  <div class="bg-layer" aria-hidden="true">
-    <div class="mum-flower m1"><img src="Messenger_creation_16A538F9-951E-45B5-8988-5C8F8DEAD042.jpeg" alt="" /></div>
-    <div class="mum-flower m2"><img src="Messenger_creation_16A538F9-951E-45B5-8988-5C8F8DEAD042.jpeg" alt="" /></div>
-    <div class="mum-flower m3"><img src="Messenger_creation_16A538F9-951E-45B5-8988-5C8F8DEAD042.jpeg" alt="" /></div>
-    <div class="mum-flower m4"><img src="Messenger_creation_16A538F9-951E-45B5-8988-5C8F8DEAD042.jpeg" alt="" /></div>
-    <div class="mum-flower m5"><img src="Messenger_creation_16A538F9-951E-45B5-8988-5C8F8DEAD042.jpeg" alt="" /></div>
-    <div class="mum-flower m6"><img src="Messenger_creation_16A538F9-951E-45B5-8988-5C8F8DEAD042.jpeg" alt="" /></div>
-    <div class="mum-flower m7"><img src="Messenger_creation_16A538F9-951E-45B5-8988-5C8F8DEAD042.jpeg" alt="" /></div>
-    <div class="mum-flower m8"><img src="Messenger_creation_16A538F9-951E-45B5-8988-5C8F8DEAD042.jpeg" alt="" /></div>
-    <div class="mum-flower m9"><img src="Messenger_creation_16A538F9-951E-45B5-8988-5C8F8DEAD042.jpeg" alt="" /></div>
-    <div class="mum-flower m10"><img src="Messenger_creation_16A538F9-951E-45B5-8988-5C8F8DEAD042.jpeg" alt="" /></div>
-    <div class="mum-flower m11"><img src="Messenger_creation_16A538F9-951E-45B5-8988-5C8F8DEAD042.jpeg" alt="" /></div>
-    <div class="mum-flower m12"><img src="Messenger_creation_16A538F9-951E-45B5-8988-5C8F8DEAD042.jpeg" alt="" /></div>
+  <main class="app-shell">
+    <!-- Optional background audio element (replace src with your audio file if desired) -->
+    <audio id="bgAudio" loop preload="metadata"></audio>
 
-    <!-- Scuff marks -->
-    <svg class="scuff-1" viewBox="0 0 160 50" fill="none">
-      <path d="M6 16 L54 12 M22 26 L98 20 M42 36 L146 28 M12 42 L74 39" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
-    </svg>
-    <svg class="scuff-2" viewBox="0 0 160 50" fill="none">
-      <path d="M10 14 L88 10 M30 25 L136 19 M18 35 L104 31" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
-    </svg>
-  </div>
-
-  <!-- Top Mini Music Player -->
-  <header class="top-player-wrap">
-    <audio id="bg-audio" src="Be With You.mp3" loop preload="auto"></audio>
-    <div class="music-player">
-      <div class="player-row">
-        <button class="play-circle" id="music-toggle" type="button" onclick="toggleMusic()" aria-label="Play or pause Be With You by The Ridleys">
-          <svg id="play-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </button>
+    <section class="music-bar" aria-label="Now playing">
+      <div class="music-left">
+        <button id="toggleAudioBtn" class="play-btn" type="button" aria-label="Play or pause music">▶</button>
         <div class="track-meta">
           <div class="track-title">Be With You</div>
           <div class="track-artist">The Ridleys</div>
         </div>
-        <div class="track-status" id="music-status">paused</div>
       </div>
-      <div class="progress-track" aria-hidden="true">
-        <div class="progress-fill" id="music-progress"></div>
+      <span id="audioStatus" class="track-status">paused</span>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <div class="card-header">
+        <span id="cardCounter">Card 1 of 5</span>
+        <div id="stepDots" class="step-dots" aria-hidden="true"></div>
       </div>
-    </div>
-  </header>
 
-  <main class="stage" id="main-stage">
-    <!-- CLOSED ENVELOPE INTRO -->
-    <section class="envelope-wrap" id="envelope-screen">
-      <div
-        class="envelope"
-        id="envelope-box"
-        onclick="openEnvelope()"
-        role="button"
-        tabindex="0"
-        aria-label="Open envelope"
-      >
-        <div class="envelope-inner-clip">
-          <!-- Envelope back & pocket -->
-          <svg class="envelope-svg" viewBox="0 0 360 236" fill="none" aria-hidden="true">
-            <path d="M14 222 L152 114" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
-            <path d="M346 222 L208 114" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
-            <path d="M14 222 L134 126 Q180 94 226 126 L346 222" fill="rgba(255,255,255,0.02)" />
-          </svg>
+      <div id="messageBody" class="message-body"></div>
 
-          <!-- Top flap that folds open -->
-          <div class="envelope-flap" aria-hidden="true">
-            <svg viewBox="0 0 360 142" fill="none" preserveAspectRatio="none">
-              <path
-                d="M10 8 L180 132 L350 8 Z"
-                fill="rgba(38, 38, 44, 0.98)"
-                stroke="rgba(255,255,255,0.15)"
-                stroke-width="1.5"
-                stroke-linejoin="round"
-              />
-            </svg>
+      <div id="polaroidSection" class="polaroid-section">
+        <div id="polaroidFrame" class="polaroid-frame" role="button" tabindex="0" aria-label="Tap to view next photo">
+          <div class="polaroid-img-wrap">
+            <img id="polaroidImg" src="32523.jpg" alt="Memory photo" />
           </div>
         </div>
-
-        <!-- Burgundy heart seal -->
-        <div class="heart-seal" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#b8334a">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-        </div>
-
-        <!-- Plum calligraphy L in bottom-right corner of envelope -->
-        <span class="envelope-l" aria-hidden="true">L</span>
-      </div>
-      <div class="envelope-hint" id="envelope-hint">tap anywhere on the envelope</div>
-    </section>
-
-    <!-- CARD 1 -->
-    <section class="card" id="card-1" hidden>
-      <div class="card-top">
-        <span>01 / 04</span>
-        <span></span>
-      </div>
-      <p class="message">heyy,
-
-eto ung part 2 ng pinakahihintay mong malaman HEEHSHWHSHWHAHA
-
-eto ung ginagawa ko the past week kaya medyo sabog akong magreply cause kabadong kabado ako about everything, and uh, i hope na by the time you're reading this wala ka nang ginagawa soo get ready ;)</p>
-      <div class="actions">
-        <button class="btn" type="button" onclick="goToCard(2)">next →</button>
-      </div>
-    </section>
-
-    <!-- CARD 2 -->
-    <section class="card" id="card-2" hidden>
-      <div class="card-top">
-        <span>02 / 04</span>
-        <span></span>
-      </div>
-      <p class="message">okay, kahit ang dalas kong sabihin to, sorry. sorry na galaw lang ako nang galaw without making things clear, i guess in a way torpe parin ako hahshashshahaa.
-
-sorry talaga if naguluhan ka.</p>
-      <div class="actions">
-        <button class="btn" type="button" onclick="goToCard(3)">next →</button>
-      </div>
-    </section>
-
-    <!-- CARD 3 -->
-    <section class="card" id="card-3" hidden>
-      <div class="card-top">
-        <span>03 / 04</span>
-        <span></span>
-      </div>
-      <p class="message">soooo, jus to be clear na, jus like ung first time na umamin ako sayo, this isn't a full on question na kailangan mong sagutin,
-
-pero magiging totoo nako, <span class="burgundy">gusto kita, and gusto kitang ligawan ng maayos.</span>
-
-even if you don't reciprocate the same feelings, okay lang talaga, no pressure, i jus want to be fully honest ngayon with what i feel and what i want. and i want you to know that i really am serious about this, about you.</p>
-      <div class="actions">
-        <button class="btn" type="button" onclick="goToCard(4)">next →</button>
-      </div>
-    </section>
-
-    <!-- CARD 4 (WITH INLINE TAP-THROUGH POLAROID) -->
-    <section class="card" id="card-4" hidden>
-      <div class="card-top">
-        <span>04 / 04</span>
-        <span></span>
+        <div id="photoCounter" class="photo-hint">tap photo • 1 / 14</div>
       </div>
 
-      <p class="message">sooo, merry christmas icey!
-
-
-thank you thank you thank you! for being the best part ng year nato, and here's to hopes for more memories with you :))</p>
-
-      <div class="inline-polaroid-wrap">
-        <div class="polaroid" id="polaroid-box" onclick="nextPhoto()" role="button" tabindex="0" aria-label="Tap to view next photo">
-          <div class="polaroid-photo-box" id="polaroid-box-inner">
-            <img id="polaroid-img" src="32534.jpg" alt="memory photo" />
-          </div>
-        </div>
-        <div class="polaroid-meta" id="polaroid-counter">tap photo • 1 / 14</div>
-      </div>
-
-      <p class="message">take the card and bracelet as a thank you, and i promise na going forward i will do my best to be more clear and consistent sa actions ko °v°
-
-
-enjoyin na natin tong break, at bumawi ka nang tulog ah, ingat ka palagi!
-
-and once again, merry christmas and happy holidays!
-
-
-- pinakamurit mong bff and ipad ked</p>
-
-      <div class="actions">
-        <button class="btn btn-ghost" type="button" onclick="returnToEnvelope()">start over</button>
+      <div class="nav-row">
+        <button id="prevBtn" class="nav-btn" type="button">Back</button>
+        <button id="nextBtn" class="nav-btn primary" type="button">Next</button>
       </div>
     </section>
   </main>
 
   <script>
-    const photos = [
-      "32534.jpg",
-      "32531.jpg",
-      "32536.jpg",
-      "32533.jpg",
-      "32535.jpg",
-      "32524.jpg",
-      "32527.jpg",
-      "32529.jpg",
-      "32530.jpg",
-      "32526.jpg",
-      "32528.jpg",
-      "32532.jpg",
-      "32525.jpg",
-      "32523.jpg"
+    const cards = [
+      {
+        html:
+          "heyy,\n" +
+          "eto ung ginagawa ko the past week kaya sabog akong magreply cause medyo nabusy aq dito anhirap ng process sa website natu HSAHSHAHHAHSHA, and uh, i hope na by the time you're reading this wala ka nang ginagawa soo get ready ;)"
+      },
+      {
+        html:
+          "okay, kahit ang dalas kong sabihin to, sorry. sorry na galaw lang ako nang galaw without making things clear, i guess in a way torpe parin ako hahshashshahaa.\n" +
+          "sorry talaga if naguluhan ka."
+      },
+      {
+        html:
+          "honestly, kahit sa mga simpleng bagay lang, pag nag-uusap tayo, kumakain, or naglalakad pauwi, ang gaan lang talaga ng pakiramdam pag kasama kita.\n" +
+          "and over time, narealize ko na kahit na masaya nako na i get to be in your life someway, somehow...\n" +
+          "i really still dont want to be just... whatever this is..."
+      },
+      {
+        html:
+          "peroo, just to be clear, just like the first time na umamin ako sayo, this isn't a question na kailangan mong sagutin right now,\n" +
+          "pero magiging totoo nako, <span class=\"highlight-burgundy\">gusto kita, and gusto kitang ligawan ng maayos.</span>\n" +
+          "even if you don't reciprocate the same feelings, okay lang talaga, no pressure, i jus want to be fully honest ngayon with what i feel and what i want. and i want you to know that i really am serious about this, about you."
+      },
+      {
+        html:
+          "sooo, merry christmas icey!\n" +
+          "thank you thank you thank you! for being the best part ng year nato, and here's to hopes for more memories with you :))\n" +
+          "take the card and bracelet as a thank you, and i promise na going forward I'll do my best to be more clear and consistent sa actions ko °v°\n" +
+          "enjoyin na natin tong break, at bumawi ka sa tulog ah, ingat ka palagi!\n" +
+          "and once again, merry christmas and happy holidays!\n" +
+          "pinakamurit mong bff and ipad ked",
+        showPolaroid: true
+      }
     ];
 
-    let photoIndex = 0;
-    let envelopeBusy = false;
+    const photos = [
+      "32523.jpg",
+      "32524.jpg",
+      "32525.jpg",
+      "32526.jpg",
+      "32527.jpg",
+      "32528.jpg",
+      "32529.jpg",
+      "32530.jpg",
+      "32531.jpg",
+      "32532.jpg",
+      "32533.jpg",
+      "32534.jpg",
+      "32535.jpg",
+      "32536.jpg"
+    ];
 
-    function clearCardAnimClasses(el) {
-      el.classList.remove("slide-out-from-envelope", "slide-into-envelope");
-    }
+    let currentCard = 0;
+    let currentPhoto = 0;
 
-    function openEnvelope() {
-      if (envelopeBusy) return;
-      envelopeBusy = true;
+    const cardCounterEl = document.getElementById("cardCounter");
+    const stepDotsEl = document.getElementById("stepDots");
+    const messageBodyEl = document.getElementById("messageBody");
+    const polaroidSectionEl = document.getElementById("polaroidSection");
+    const polaroidFrameEl = document.getElementById("polaroidFrame");
+    const polaroidImgEl = document.getElementById("polaroidImg");
+    const photoCounterEl = document.getElementById("photoCounter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
 
-      const envBox = document.getElementById("envelope-box");
-      const envScreen = document.getElementById("envelope-screen");
-      const card1 = document.getElementById("card-1");
-
-      envBox.classList.add("is-open");
-
-      setTimeout(() => {
-        envScreen.hidden = true;
-        for (let i = 1; i <= 4; i++) {
-          const c = document.getElementById(`card-${i}`);
-          if (c) {
-            c.hidden = true;
-            clearCardAnimClasses(c);
-          }
-        }
-        card1.hidden = false;
-        card1.classList.add("slide-out-from-envelope");
-      }, 280);
-
-      setTimeout(() => {
-        clearCardAnimClasses(card1);
-        envelopeBusy = false;
-      }, 860);
-    }
-
-    function returnToEnvelope() {
-      if (envelopeBusy) return;
-      envelopeBusy = true;
-
-      const envBox = document.getElementById("envelope-box");
-      const envScreen = document.getElementById("envelope-screen");
-      const activeCard = Array.from(document.querySelectorAll(".card")).find((c) => !c.hidden);
-
-      if (activeCard) {
-        clearCardAnimClasses(activeCard);
-        activeCard.classList.add("slide-into-envelope");
-      }
-
-      setTimeout(() => {
-        if (activeCard) {
-          activeCard.hidden = true;
-          clearCardAnimClasses(activeCard);
-        }
-        envScreen.hidden = false;
-        envBox.classList.add("is-open");
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            envBox.classList.remove("is-open");
-          });
-        });
-      }, 450);
-
-      setTimeout(() => {
-        envelopeBusy = false;
-      }, 950);
-    }
-
-    function goToCard(num) {
-      const envScreen = document.getElementById("envelope-screen");
-      if (envScreen) envScreen.hidden = true;
-
-      for (let i = 1; i <= 4; i++) {
-        const el = document.getElementById(`card-${i}`);
-        if (el) {
-          clearCardAnimClasses(el);
-          el.hidden = i !== num;
-        }
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function renderDots() {
+      stepDotsEl.innerHTML = "";
+      cards.forEach((_, idx) => {
+        const dot = document.createElement("span");
+        dot.className = "dot" + (idx === currentCard ? " active" : "");
+        stepDotsEl.appendChild(dot);
+      });
     }
 
     function renderPhoto() {
-      const src = photos[photoIndex];
-      const box = document.getElementById("polaroid-box-inner");
-      box.innerHTML = `<img id="polaroid-img" src="${src}" alt="memory photo" />`;
-      const img = document.getElementById("polaroid-img");
-      img.onerror = () => {
-        box.innerHTML = `<div class="img-fallback">couldn't load<br/><strong>${src}</strong><br/>check repo root &amp; filename</div>`;
-      };
-      document.getElementById("polaroid-counter").textContent = `tap photo • ${photoIndex + 1} / ${photos.length}`;
+      polaroidImgEl.src = photos[currentPhoto];
+      photoCounterEl.textContent = `tap photo • ${currentPhoto + 1} / ${photos.length}`;
     }
 
-    function nextPhoto() {
-      photoIndex = (photoIndex + 1) % photos.length;
+    function renderCard() {
+      const item = cards[currentCard];
+      cardCounterEl.textContent = `Card ${currentCard + 1} of ${cards.length}`;
+      messageBodyEl.innerHTML = item.html;
+      renderDots();
+
+      if (item.showPolaroid) {
+        polaroidSectionEl.classList.add("visible");
+        renderPhoto();
+      } else {
+        polaroidSectionEl.classList.remove("visible");
+      }
+
+      prevBtn.disabled = currentCard === 0;
+      nextBtn.disabled = currentCard === cards.length - 1;
+      nextBtn.textContent = currentCard === cards.length - 2 ? "Final Card" : "Next";
+    }
+
+    function advancePhoto() {
+      currentPhoto = (currentPhoto + 1) % photos.length;
       renderPhoto();
     }
 
-    document.getElementById("envelope-box").addEventListener("keydown", (e) => {
+    polaroidFrameEl.addEventListener("click", advancePhoto);
+    polaroidFrameEl.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openEnvelope();
+        advancePhoto();
       }
     });
 
-    document.getElementById("polaroid-box").addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        nextPhoto();
+    prevBtn.addEventListener("click", () => {
+      if (currentCard > 0) {
+        currentCard--;
+        renderCard();
       }
     });
 
-    const bgAudio = document.getElementById("bg-audio");
-    const playIcon = document.getElementById("play-icon");
-    const musicStatus = document.getElementById("music-status");
-    const musicProgress = document.getElementById("music-progress");
-
-    function setPlayerUI(playing) {
-      if (playing) {
-        playIcon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z" />';
-        musicStatus.textContent = "playing";
-      } else {
-        playIcon.innerHTML = '<path d="M8 5v14l11-7z" />';
-        musicStatus.textContent = "paused";
+    nextBtn.addEventListener("click", () => {
+      if (currentCard < cards.length - 1) {
+        currentCard++;
+        renderCard();
       }
-    }
+    });
 
-    function toggleMusic() {
+    // Optional audio toggle
+    const bgAudio = document.getElementById("bgAudio");
+    const toggleAudioBtn = document.getElementById("toggleAudioBtn");
+    const audioStatus = document.getElementById("audioStatus");
+    let isPlaying = false;
+
+    toggleAudioBtn.addEventListener("click", () => {
+      if (!bgAudio.getAttribute("src")) {
+        isPlaying = !isPlaying;
+        toggleAudioBtn.textContent = isPlaying ? "❚❚" : "▶";
+        audioStatus.textContent = isPlaying ? "playing" : "paused";
+        return;
+      }
       if (bgAudio.paused) {
-        bgAudio.play().then(() => {
-          setPlayerUI(true);
-        }).catch(() => {
-          musicStatus.textContent = "no mp3";
-        });
+        bgAudio.play().catch(() => {});
       } else {
         bgAudio.pause();
-        setPlayerUI(false);
       }
-    }
-
-    bgAudio.addEventListener("timeupdate", () => {
-      if (!bgAudio.duration) return;
-      const pct = Math.min(100, (bgAudio.currentTime / bgAudio.duration) * 100);
-      musicProgress.style.width = `${pct}%`;
     });
 
-    bgAudio.addEventListener("play", () => setPlayerUI(true));
-    bgAudio.addEventListener("pause", () => setPlayerUI(false));
+    bgAudio.addEventListener("play", () => {
+      isPlaying = true;
+      toggleAudioBtn.textContent = "❚❚";
+      audioStatus.textContent = "playing";
+    });
 
-    renderPhoto();
+    bgAudio.addEventListener("pause", () => {
+      isPlaying = false;
+      toggleAudioBtn.textContent = "▶";
+      audioStatus.textContent = "paused";
+    });
+
+    renderCard();
   </script>
 </body>
 </html>
